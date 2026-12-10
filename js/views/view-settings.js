@@ -8,6 +8,7 @@
 
 const SETTINGS_KEY = 'momentum.settings';
 const SETTINGS_DEFAULTS = { theme: 'light', density: 'comfortable', defaultView: 'board' };
+const categories = knownCategories(this.mode).map(v => [categoryLabel(this.mode, v), categoryColor(v)]);
 
 Object.assign(Dashboard, {
 
