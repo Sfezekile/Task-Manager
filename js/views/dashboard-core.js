@@ -162,7 +162,7 @@ const Dashboard = {
       return;
     }
     listEl.innerHTML = list.map(t => {
-      const color = CATEGORY_COLORS[t.category] || '#6B7280';
+      const color = categoryColor(task.category);
       const overdue = DateUtils.isOverdue(t.dueDate, t.status);
       return `
         <div class="legend-item" data-id="${t.id}">
