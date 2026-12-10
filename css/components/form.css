@@ -87,7 +87,7 @@
 
 .form-grid {
   display: grid;
-  grid-template-columns: 167px 167px 167px;
+  grid-template-columns: 200px 200px 200px;
   gap: 10px;
 }
 
