@@ -76,7 +76,7 @@ Object.assign(Dashboard, {
       const rows = filteredTasks.map(task => {
         const blocked = TaskStore.isBlocked(this.mode, task);
         const overdue = DateUtils.isOverdue(task.dueDate, task.status);
-        const color = CATEGORY_COLORS[task.category] || '#6B7280';
+        const color = categoryColor(task.category);
         const statusLabel = STATUS_META[task.status].label;
         const priorityLabel = PRIORITY_META[task.priority].label;
         const dep = task.dependsOn ? TaskStore.getById(this.mode, task.dependsOn) : null;
