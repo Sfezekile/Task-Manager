@@ -11,7 +11,7 @@ Object.assign(Dashboard, {
   _taskCardHTML(task) {
     const blocked = TaskStore.isBlocked(this.mode, task);
     const overdue = DateUtils.isOverdue(task.dueDate, task.status);
-    const color = CATEGORY_COLORS[task.category] || '#6B7280';
+    const color = categoryColor(task.category);
     const classes = ['task-card'];
     if (blocked) classes.push('is-blocked');
     if (overdue) classes.push('is-overdue');
