@@ -17,13 +17,12 @@ const FormHandler = {
     document.getElementById('dependsOn').addEventListener('change', () => this._renderDependencyDisplay());
     document.getElementById('status').addEventListener('change', () => this._renderDependencyDisplay());
   },
-
   _populateCategoryOptions(selected) {
-    const sel = document.getElementById('category');
-    sel.innerHTML = '<option value="">Select category…</option>' +
-      CATEGORIES[Dashboard.mode].map(c =>
-        `<option value="${c.value}" ${c.value === selected ? 'selected' : ''}>${escapeHTML(c.label)}</option>`
-      ).join('');
+    document.getElementById('category').value =
+      selected ? categoryLabel(Dashboard.mode, selected) : '';
+    document.getElementById('categoryOptions').replaceChildren(
+      ...knownCategories(Dashboard.mode).map(v => new Option(categoryLabel(Dashboard.mode, v)))
+    );
   },
 
   _populateDependsOnOptions(excludeId, selected) {
@@ -125,8 +124,8 @@ const FormHandler = {
     const title = document.getElementById('title').value.trim();
     setErr('title', 'titleError', title.length < 2 ? 'Please enter a task title.' : '');
 
-    const category = document.getElementById('category').value;
-    setErr('category', 'categoryError', !category ? 'Please select a category.' : '');
+    const category = document.getElementById('category').value.trim();
+    setErr('category', 'categoryError', !category ? 'Please enter a category.' : '');
 
     const dueDate = document.getElementById('dueDate').value;
     setErr('dueDate', 'dueDateError', !dueDate ? 'Please choose a due date.' : '');
@@ -152,7 +151,7 @@ const FormHandler = {
 
     const data = {
       title: document.getElementById('title').value.trim(),
-      category: document.getElementById('category').value,
+      category: normalizeCategory(Dashboard.mode, document.getElementById('category').value),
       priority: document.getElementById('priority').value,
       status: document.getElementById('status').value,
       startDate: document.getElementById('startDate').value || document.getElementById('dueDate').value,
