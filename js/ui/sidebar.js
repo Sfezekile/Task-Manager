@@ -17,7 +17,7 @@ const Sidebar = {
       localStorage.setItem(SIDENAV_KEY, collapsed ? '1' : '0');
     };
 
-    applyCollapsed(localStorage.getItem(SIDENAV_KEY) === '1');
+    applyCollapsed(window.innerWidth <= 900 || localStorage.getItem(SIDENAV_KEY) === '1');
 
     const toggle = () => applyCollapsed(!nav.classList.contains('collapsed'));
 
