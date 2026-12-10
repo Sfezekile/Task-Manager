@@ -236,38 +236,8 @@ const Dashboard = {
     const panel = document.getElementById('legendPanel');
     const main = document.getElementById('dashboardArea');
     const greet = document.getElementById('mainWelcome');
-    if (this.view === 'board') {
-      statsRow.style.display = '';
-      filterWrap.style.display = '';
-      panel.style.display = '';
-      greet.style.display = '';
-      main.style.marginRight = '54vh';
-      this._renderStats();
-      this._renderWelcome();
-    } else {
-      statsRow.style.display = 'none';
-      filterWrap.style.display = 'none';
-      greet.style.display = 'none';
-    }
-    if (this.view === 'calendar') {
-      panel.style.display = '';
-      main.style.marginRight = '54vh';
-      this._renderCalendar();
-    } else if (this.view === 'list') {
-      panel.style.display = '';
-      main.style.marginRight = '54vh';
-      this._renderListView();
-    } else if (this.view === 'settings') {
-      panel.style.display = 'none';
-      main.style.marginRight = '20px';
-      this._renderSettings();
-    } else if (this.view === 'account') {
-      panel.style.display = 'none';
-      main.style.marginRight = '20px';
-      this._renderAccount();
-    } else {
-      this._renderBoard();
-    }
+    main.classList.toggle('has-panel', !['settings', 'account'].includes(this.view));
+    
     this._renderUpcoming();
   }
 };
