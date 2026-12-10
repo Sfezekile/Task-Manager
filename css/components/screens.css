@@ -1,0 +1,127 @@
+/* ============================================================
+   RESPONSIVE LAYOUT: load this LAST, it overrides earlier files
+   ============================================================ */
+
+:root { --legend-w: clamp(260px, 24vw, 380px); }
+
+/* ---------- All sizes: fluid building blocks ---------- */
+.main-view-area { min-width: 0; margin-left: 270px; margin-right: 20px; }
+.main-view-area.has-panel { margin-right: calc(var(--legend-w) + 20px); }
+body.nav-collapsed .main-view-area { margin-left: 80px; }
+
+.welcome-name { font-size: clamp(2rem, 5vw, 4rem); line-height: 1.1; overflow-wrap: anywhere; }
+.stats-row { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.task-board { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.task-board.single-column { grid-template-columns: 1fr; }
+.task-title { overflow-wrap: anywhere; }
+.cal-weekdays, .cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.list-table { min-width: 720px; } /* scrolls sideways instead of squashing */
+
+/* ---------- Task form ---------- */
+.form-drawer,
+.form-drawer.open {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(720px, calc(100vw - 24px));
+  max-width: none;
+  height: min(720px, 92vh);
+}
+.form-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.form-grid input, .form-grid select { width: 100%; min-width: 0; }
+.form-notes { height: auto; }
+.form-actions { position: sticky; bottom: -20px; margin: auto -24px -20px; flex-shrink: 0; }
+
+/* ---------- Task modal ---------- */
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: min(760px, calc(100vw - 24px));
+  max-width: none;
+  height: auto;
+  max-height: 90vh;
+}
+.modal.maximized { max-width: 100vw; max-height: 100vh; }
+.modal-content-container { flex: 1; min-height: 0; height: auto; overflow: auto; }
+.modal-body { height: auto; }
+.modal-footer { position: static; }
+
+/* ---------- Very large screens ---------- */
+@media (min-width: 1700px) {
+  .main-view-area > * { max-width: 1500px; margin-left: auto; margin-right: auto; }
+}
+
+/* ---------- Tablets and small laptops: panel becomes a bottom bar ---------- */
+@media (max-width: 1100px) {
+  .main-view-area,
+  .main-view-area.has-panel { margin-right: 0; }
+  .main-view-area.has-panel { padding-bottom: 190px; }
+
+  .legend-panel {
+    display: block;
+    top: auto;
+    left: 270px;
+    right: 0;
+    bottom: env(safe-area-inset-bottom, 0px);
+    width: auto;
+    height: auto;
+    margin: 8px;
+    padding: 0;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    z-index: 100;
+  }
+  body.nav-collapsed .legend-panel { left: 80px; }
+
+  .legend-panel .actions-section {
+    position: static;
+    transform: none;
+    width: 100%;
+    height: auto;
+    gap: 6px;
+    border: 0;
+  }
+  .legend-panel .legend-header,
+  .legend-panel .legend-list { display: none; }
+  .side-filter-wrap { max-width: 480px; margin: 0; }
+  .side-actions { justify-content: center; width: 100%; max-width: 480px; }
+  .toast-container { bottom: 200px; }
+}
+
+/* ---------- Phones and portrait tablets: sidebar overlays ---------- */
+@media (max-width: 900px) {
+  .main-view-area,
+  body.nav-collapsed .main-view-area { margin-left: 0; padding: 68px 12px 24px; }
+  .main-view-area.has-panel,
+  body.nav-collapsed .main-view-area.has-panel { padding-bottom: 190px; }
+
+  .legend-panel,
+  body.nav-collapsed .legend-panel { left: 0; }
+
+  .side-nav { margin: 0; border-radius: 0; height: 100vh; height: 100dvh; }
+  .side-nav:not(.collapsed) { width: min(280px, 85vw); }
+  .side-nav.collapsed { width: 0; border: 0; }
+
+  .modal.maximized .modal-detail-header { position: static; height: auto; border-left: 0; }
+  .modal.maximized .modal-grid { display: grid; }
+  .modal.maximized .modal-body { width: 100%; height: auto; }
+
+  .list-table-wrap { max-height: none; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 600px) {
+  .welcome-section { padding: 8px 4px; }
+  .modal-grid, .modal.maximized .modal-grid { grid-template-columns: 1fr 1fr; }
+
+  .cal-weekday { padding: 8px 0; font-size: 9px; }
+  .cal-cell { min-height: 64px; padding: 2px; }
+  .leave-pill {
+    display: block;
+    min-height: 16px;
+    padding: 1px 2px;
+    font-size: 8px;
+    white-space: nowrap;
+  }
+}
