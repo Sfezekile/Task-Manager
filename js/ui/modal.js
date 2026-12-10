@@ -69,7 +69,7 @@ const ModalHandler = {
     // }
 
     document.getElementById('modalGrid').innerHTML = html;
-    document.getElementById('modalNotes').innerHTML = task.notes;
+    document.getElementById('modalNotes').textContent = task.notes;
 
 
     document.getElementById('modalOverlay').classList.add('visible');
