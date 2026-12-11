@@ -54,39 +54,7 @@ body.nav-collapsed .main-view-area { margin-left: 80px; }
 
 /* ---------- Tablets and small laptops: panel becomes a bottom bar ---------- */
 @media (max-width: 1100px) {
-  .main-view-area,
-  .main-view-area.has-panel { margin-right: 0; }
-  .main-view-area.has-panel { padding-bottom: 190px; }
-
-  .legend-panel {
-    display: block;
-    top: auto;
-    left: 270px;
-    right: 0;
-    bottom: env(safe-area-inset-bottom, 0px);
-    width: auto;
-    height: auto;
-    margin: 8px;
-    padding: 0;
-    border: 1px solid var(--border);
-    overflow: hidden;
-    z-index: 100;
-  }
-  body.nav-collapsed .legend-panel { left: 80px; }
-
-  .legend-panel .actions-section {
-    position: static;
-    transform: none;
-    width: 100%;
-    height: auto;
-    gap: 6px;
-    border: 0;
-  }
-  .legend-panel .legend-header,
-  .legend-panel .legend-list { display: none; }
-  .side-filter-wrap { max-width: 480px; margin: 0; }
-  .side-actions { justify-content: center; width: 100%; max-width: 480px; }
-  .toast-container { bottom: 200px; }
+  
 }
 
 /* ---------- Phones and portrait tablets: sidebar overlays ---------- */
