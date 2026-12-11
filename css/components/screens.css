@@ -125,3 +125,20 @@ body.nav-collapsed .main-view-area { margin-left: 80px; }
     white-space: nowrap;
   }
 }
+
+@media (max-width: 900px) {
+  .legend-panel { display: none; }
+
+  .side-nav { overflow-y: auto; }
+  .side-nav .actions-section {
+    flex-shrink: 0;
+    gap: 8px;
+    padding: 12px;
+    background: var(--nav-bg);
+  }
+  .side-main-nav { flex: 1 0 auto; height: auto; }
+
+  .main-view-area.has-panel,
+  body.nav-collapsed .main-view-area.has-panel { padding-bottom: 24px; }
+  .toast-container { bottom: 24px; }
+}
