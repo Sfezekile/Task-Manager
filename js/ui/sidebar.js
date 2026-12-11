@@ -39,3 +39,25 @@ const Sidebar = {
     });
   },
 };
+const small = window.matchMedia('(max-width: 900px)');
+const nav = document.getElementById('sideNav');
+const panel = document.getElementById('legendPanel');
+const actions = panel.querySelector('.actions-section');
+
+const placeActions = () => {
+   if (small.matches) {
+      nav.insertBefore(actions, nav.querySelector('.side-main-nav'));
+   } else {
+      panel.prepend(actions);
+   }
+};
+
+small.addEventListener('change', placeActions);
+placeActions();
+
+// Close the menu after tapping an action, so you can see the result
+actions.addEventListener('click', (e) => {
+   if (small.matches && e.target.closest('#fabBtn, #alertToggleBtn, #todayBtn')) {
+      document.getElementById('sideNavToggle').click();
+   }
+});
