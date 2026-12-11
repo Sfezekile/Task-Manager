@@ -8,7 +8,6 @@
 
 const SETTINGS_KEY = 'momentum.settings';
 const SETTINGS_DEFAULTS = { theme: 'light', density: 'comfortable', defaultView: 'board' };
-const categories = knownCategories(this.mode).map(v => [categoryLabel(this.mode, v), categoryColor(v)]);
 
 Object.assign(Dashboard, {
 
@@ -68,7 +67,8 @@ Object.assign(Dashboard, {
     const s = this.getSettings();
     const tasks = TaskStore.all(this.mode) || [];
     const done = tasks.filter(t => t.status === 'done').length;
-    const categories = Object.entries(typeof CATEGORY_COLORS !== 'undefined' ? CATEGORY_COLORS : {});
+    const categories = knownCategories(this.mode)
+   .map(v => [categoryLabel(this.mode, v), categoryColor(v)]);
 
     wrap.innerHTML = `
       <div class="settings-view">
