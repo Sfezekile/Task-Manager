@@ -162,7 +162,7 @@ const Dashboard = {
       return;
     }
     listEl.innerHTML = list.map(t => {
-      const color = categoryColor(task.category);
+      const color = categoryColor(t.category);
       const overdue = DateUtils.isOverdue(t.dueDate, t.status);
       return `
         <div class="legend-item" data-id="${t.id}">
@@ -228,16 +228,33 @@ const Dashboard = {
 
   // _renderBoard (view-board.js), _renderCalendar (view-calendar.js), _renderSettings (view-settings.js),
   // are attached to this object via Object.assign in their own files.
-  render() {
+    render() {
     document.getElementById('currentDateLabel').textContent = this.periodLabel();
     this._renderModeSwitcher();
-    const statsRow = document.getElementById('statsRow');
-    const filterWrap = document.getElementById('topbarFilterWrap');
-    const panel = document.getElementById('legendPanel');
-    const main = document.getElementById('dashboardArea');
-    const greet = document.getElementById('mainWelcome');
-    main.classList.toggle('has-panel', !['settings', 'account'].includes(this.view));
-    
+
+    const isBoard = this.view === 'board';
+    const hasPanel = !['settings', 'account'].includes(this.view);
+
+    document.getElementById('statsRow').style.display = isBoard ? '' : 'none';
+    document.getElementById('mainWelcome').style.display = isBoard ? '' : 'none';
+    document.getElementById('topbarFilterWrap').style.display = isBoard ? '' : 'none';
+    document.getElementById('legendPanel').style.display = hasPanel ? '' : 'none';
+    document.getElementById('dashboardArea').classList.toggle('has-panel', hasPanel);
+
+    if (isBoard) {
+      this._renderStats();
+      this._renderWelcome();
+      this._renderBoard();
+    } else if (this.view === 'calendar') {
+      this._renderCalendar();
+    } else if (this.view === 'list') {
+      this._renderListView();
+    } else if (this.view === 'settings') {
+      this._renderSettings();
+    } else if (this.view === 'account') {
+      this._renderAccount();
+    }
+
     this._renderUpcoming();
   }
 };
