@@ -237,9 +237,8 @@
 }
 
 .btn-danger {
-  background: var(--danger-light);
-  color: var(--danger);
-  border: 1px solid #FECACA;
+  background: var(--danger);
+  color: white;
 }
 
 .btn-danger:hover {
