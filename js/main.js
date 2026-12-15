@@ -64,16 +64,17 @@ const App = {
       input.type = 'file';
       input.accept = '.json';
       input.onchange = async (e) => {
-        if (!e.target.files[0]) return;
+        const file = e.target.files[0];
+        if (!file) return;
+        if (!confirm('Restoring replaces all current tasks with the ones in this file. Continue?')) return;
         try {
-          await BackupManager.importData(e.target.files[0]);
+          await BackupManager.importData(file);
           Toast.show('Data restored successfully', 'success');
           this.refresh();
           AlertSystem.checkAll();
         } catch (err) {
           Toast.show('Restore failed: ' + err.message, 'error');
         }
-        if (!confirm('Restoring replaces all current tasks with the ones in this file. Continue?')) return;
       };
       input.click();
     });
