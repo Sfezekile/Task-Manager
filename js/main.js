@@ -73,6 +73,7 @@ const App = {
         } catch (err) {
           Toast.show('Restore failed: ' + err.message, 'error');
         }
+        if (!confirm('Restoring replaces all current tasks with the ones in this file. Continue?')) return;
       };
       input.click();
     });
