@@ -67,11 +67,13 @@ Object.assign(Dashboard, {
         this._onOpenTask(pill.dataset.id);
       });
     });
-    more.addEventListener('click', (e) => {
+    wrap.querySelectorAll('.pill-more').forEach(more => {
+      more.addEventListener('click', (e) => {
         e.stopPropagation();
         this._expandedDay = more.dataset.iso || null;
         this._renderCalendar();
-     });
+      });
+    });
   },
 
 });
