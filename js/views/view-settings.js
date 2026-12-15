@@ -166,7 +166,6 @@ Object.assign(Dashboard, {
           b.classList.toggle('active', on);
           b.setAttribute('aria-checked', on);
         });
-        wrap.querySelector('#settingsDeleteBtn')?.addEventListener('click', () => this._openDeleteConfirm());
       });
     });
 
@@ -183,9 +182,9 @@ Object.assign(Dashboard, {
       this._saveSettings({ ...SETTINGS_DEFAULTS });
       this._renderSettings();
     });
-  },
 
-});
+    wrap.querySelector('#settingsDeleteBtn')?.addEventListener('click', () => this._openDeleteConfirm());
+  },
 
   /* ---------- delete all data (type-to-confirm) ---------- */
   _openDeleteConfirm() {
@@ -214,12 +213,12 @@ Object.assign(Dashboard, {
     const delBtn = overlay.querySelector('#confirmDelete');
     const matches = () => input.value.trim().toLowerCase() === 'delete';
 
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); close(); }
+    };
     const close = () => {
       document.removeEventListener('keydown', onKey, true);
       overlay.remove();
-    };
-    const onKey = (e) => {
-      if (e.key === 'Escape') { e.stopPropagation(); close(); }
     };
     document.addEventListener('keydown', onKey, true);
 
@@ -243,6 +242,8 @@ Object.assign(Dashboard, {
 
     input.focus();
   },
+
+});
 
 // Apply saved theme/density as soon as this script loads (avoids a flash)
 Dashboard._applySettings();
