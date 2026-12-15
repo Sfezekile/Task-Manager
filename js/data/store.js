@@ -12,25 +12,23 @@ const TaskStore = {
   _data: { student: [], personal: [], work: [] },
 
   init() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        MODES.forEach(m => {
-          this._data[m] = Array.isArray(parsed[m])
-            ? parsed[m].filter(t => t && t.id && t.title && t.dueDate)
-            : [];
-        });
-      }
-    } catch (e) {
-      console.error('TaskStore: corrupted data, attempting recovery', e);
-      const backups = BackupManager._getBackups();
-      if (backups.length > 0) {
-        this._data = backups[0].data;
-        this._save();
-        Toast.show('Recovered data from backup', 'warning');
-      }
-    }
+     let raw = null;
+     try {
+       raw = localStorage.getItem(STORAGE_KEY);
+       if (raw) {
+         const parsed = JSON.parse(raw);
+         MODES.forEach(m => { this._data[m] = this._clean(parsed[m]); });
+       }
+     } catch (e) {
+       console.error('TaskStore: corrupted data, attempting recovery', e);
+       try { if (raw) localStorage.setItem(STORAGE_KEY + '_corrupt', raw); } catch (_) {}   // keep the evidence
+       const backups = BackupManager._getBackups();
+       if (backups.length > 0) {
+         MODES.forEach(m => { this._data[m] = this._clean(backups[0].data && backups[0].data[m]); });
+         this._save();
+         Toast.show('Recovered data from backup', 'warning');
+       }
+     }
   },
 
   _save() {
