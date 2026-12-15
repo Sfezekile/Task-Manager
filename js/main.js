@@ -81,6 +81,10 @@ const App = {
       if (anyTasks) BackupManager.createBackup();
     }, 300000);
 
+    const view = Dashboard.getSettings().defaultView;
+    Dashboard.setView(view);
+    document.querySelectorAll('.side-nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+     
     this.refresh();
     AlertSystem.checkAll();
   },
