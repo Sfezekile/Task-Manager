@@ -6,6 +6,17 @@
 
 const App = {
   init() {
+     window.addEventListener('storage', (e) => {
+        if (e.key !== STORAGE_KEY) return;
+        TaskStore.init();
+        this.refresh();
+        AlertSystem.checkAll();
+     });
+
+     document.addEventListener('visibilitychange', () => {   // also fixes stale "Due today" after midnight
+        if (!document.hidden) { this.refresh(); AlertSystem.checkAll(); }
+     });
+     
     TaskStore.init();
     AlertSystem.init();
 
@@ -74,8 +85,6 @@ const App = {
       }
     });
 
-    this._recoverSession();
-
     setInterval(() => {
       const anyTasks = MODES.some(m => TaskStore.all(m).length > 0);
       if (anyTasks) BackupManager.createBackup();
@@ -87,27 +96,6 @@ const App = {
      
     this.refresh();
     AlertSystem.checkAll();
-  },
-
-  _recoverSession() {
-    const sessionData = sessionStorage.getItem(SESSION_KEY);
-    if (sessionData) {
-      try {
-        const data = JSON.parse(sessionData);
-        if (data.tasks) {
-          TaskStore._data = data.tasks;
-          TaskStore._save();
-          Toast.show('Recovered data from previous session', 'warning');
-        }
-        sessionStorage.removeItem(SESSION_KEY);
-      } catch (e) { /* later implimentation */ }
-    }
-    window.addEventListener('beforeunload', () => {
-      sessionStorage.setItem(SESSION_KEY, JSON.stringify({
-        tasks: TaskStore._data,
-        timestamp: new Date().toISOString(),
-      }));
-    });
   },
 
   refresh() {
