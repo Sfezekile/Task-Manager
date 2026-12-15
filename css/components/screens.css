@@ -74,8 +74,6 @@ body.nav-collapsed .main-view-area { margin-left: 80px; }
   .modal.maximized .modal-detail-header { position: static; height: auto; border-left: 0; }
   .modal.maximized .modal-grid { display: grid; }
   .modal.maximized .modal-body { width: 100%; height: auto; }
-
-  .list-table-wrap { max-height: none; }
 }
 
 /* ---------- Small phones ---------- */
