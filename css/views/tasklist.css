@@ -170,10 +170,6 @@
   background: var(--bg-hover);
 }
 
-.list-table tbody tr:last-child {
-  border-bottom: none;
-}
-
 .list-table td {
   padding: 10px 14px;
   vertical-align: middle;
