@@ -37,6 +37,21 @@ const TaskStore = {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(this._data));
   },
 
+   _clean(list) {
+     return (Array.isArray(list) ? list : [])
+       .filter(t => t && typeof t.id === 'string' && /^[\w-]+$/.test(t.id)
+       && typeof t.title === 'string' && t.title.trim()
+       && /^\d{4}-\d{2}-\d{2}$/.test(t.dueDate))
+     .map(t => ({
+         ...t,
+         category: String(t.category || 'General'),
+         priority: ['high', 'medium', 'low'].includes(t.priority) ? t.priority : 'medium',
+         status: ['todo', 'inprogress', 'done'].includes(t.status) ? t.status : 'todo',
+         dependsOn: t.dependsOn || '',
+         notes: t.notes || '',
+     }));
+  },
+
   all(mode) {
     return this._data[mode] || [];
   },
