@@ -71,6 +71,11 @@ const PRIORITY_META = {
   low: { label: 'Low', cls: 'priority-low' },
 };
 
+const SafeStorage = {
+  get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); return true; } catch (e) { return false; } },
+};
+
 const MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December'];
 const DAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
