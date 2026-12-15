@@ -291,20 +291,20 @@
 
 .list-status-label.list-status-progress {
   background: var(--accent-light);
-  color: var(--accent);
-  border: 1px solid #BFDBFE;
+  color: var(--accent-hover);
+  border: 1px solid var(--accent-hover);
 }
 
 .list-status-label.list-status-done {
   background: var(--success-light);
   color: var(--success);
-  border: 1px solid #BBF7D0;
+  border: 1px solid var(--success);
 }
 
 .list-status-label.list-status-blocked {
   background: var(--danger-light);
   color: var(--danger);
-  border: 1px solid #FECACA;
+   border: 1px solid var(--danger);
 }
 
 /* --- Cell: Due Date --- */
