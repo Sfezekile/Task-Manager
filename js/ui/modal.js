@@ -7,21 +7,6 @@
 const ModalHandler = {
   _currentId: null,
 
-  init(onEdit, onDelete) {
-    this._onEdit = onEdit;
-    this._onDelete = onDelete;
-    document.getElementById('modalCloseBtn').addEventListener('click', () => this.close());
-    document.getElementById('modalOverlay').addEventListener('click', (e) => {
-      if (e.target.id === 'modalOverlay') this.close();
-    });
-    document.getElementById('modalEditBtn').addEventListener('click', () => {
-      if (this._currentId) this._onEdit(this._currentId);
-    });
-    document.getElementById('modalDeleteBtn').addEventListener('click', () => {
-      if (this._currentId) this._onDelete(this._currentId);
-    });
-  },
-
   open(id) {
     const task = TaskStore.getById(Dashboard.mode, id);
     if (!task) return;
@@ -97,6 +82,7 @@ const ModalHandler = {
 
   close() {
     document.getElementById('modalOverlay').classList.remove('visible');
+    document.getElementById('taskModal').classList.remove('maximized');
     this._currentId = null;
   },
 };
