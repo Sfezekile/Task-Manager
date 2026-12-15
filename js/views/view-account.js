@@ -49,7 +49,7 @@ Object.assign(Dashboard, {
       breakdown: [
         { label: 'To Do', value: count('todo'), cls: 'todo' },
         { label: 'In Progress', value: count('inprogress'), cls: 'inprogress' },
-        { label: 'Blocked', value: count('blocked'), cls: 'blocked' },
+        { label: 'Blocked', value: blocked, cls: 'blocked' },
         { label: 'Done', value: done, cls: 'done' }
       ]
     };
