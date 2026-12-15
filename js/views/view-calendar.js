@@ -43,7 +43,8 @@ Object.assign(Dashboard, {
       const otherMonth = date.getMonth() !== this.calMonth;
       const isToday = iso === todayISO;
       const dayTasks = (tasksByDate.get(iso) || []).sort((a, b) => a.title.localeCompare(b.title));
-      const shown = dayTasks.slice(0, 3);
+      const expanded = this._expandedDay === iso;
+      const shown = expanded ? dayTasks : dayTasks.slice(0, 3);
       const extra = dayTasks.length - shown.length;
       return `
               <div class="cal-cell ${otherMonth ? 'other-month' : ''} ${isToday ? 'is-today' : ''}">
@@ -51,6 +52,7 @@ Object.assign(Dashboard, {
                 <div class="cell-events">
                   ${shown.map(t => this._taskPillHTML(t)).join('')}
                   ${extra > 0 ? `<div class="pill-more" data-iso="${iso}">+${extra} more</div>` : ''}
+                  ${expanded && dayTasks.length > 3 ? `<div class="pill-more" data-iso="">Show less</div>` : ''}
                 </div>
               </div>
             `;
@@ -65,13 +67,11 @@ Object.assign(Dashboard, {
         this._onOpenTask(pill.dataset.id);
       });
     });
-    wrap.querySelectorAll('.pill-more').forEach(more => {
-      more.addEventListener('click', (e) => {
+    more.addEventListener('click', (e) => {
         e.stopPropagation();
-        const dayTasks = tasksByDate.get(more.dataset.iso) || [];
-        if (dayTasks[0]) this._onOpenTask(dayTasks[0].id);
-      });
-    });
+        this._expandedDay = more.dataset.iso || null;
+        this._renderCalendar();
+     });
   },
 
 });
