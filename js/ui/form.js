@@ -38,6 +38,10 @@ const FormHandler = {
        return false;
      };
      const options = TaskStore.all(Dashboard.mode).filter(t => t.id !== excludeId && !dependsOnMe(t));
+     sel.innerHTML = '<option value="">None</option>' +
+      options.map(t =>
+        `<option value="${t.id}" ${t.id === selected ? 'selected' : ''}>${escapeHTML(t.title)} (${STATUS_META[t.status].label})</option>`
+      ).join('');
   },
 
   _renderDependencyDisplay() {
