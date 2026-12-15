@@ -119,6 +119,77 @@
   border-radius: 50%;
 }
 
+/* ---------- Delete confirmation dialog ---------- */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(0, 0, 0, .45);
+}
+
+.confirm-box {
+  width: min(440px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--danger);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.confirm-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+.confirm-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.confirm-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.confirm-input {
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background: var(--bg-2);
+  color: var(--text-secondary);
+  outline: none;
+}
+
+.confirm-input:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, .15);
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.confirm-actions button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
 /* Density */
 body.density-compact .cal-cell { min-height: 80px; }
 body.density-compact .settings-row { padding: 8px 0; }
