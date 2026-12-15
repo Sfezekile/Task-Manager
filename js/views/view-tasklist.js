@@ -29,7 +29,7 @@ Object.assign(Dashboard, {
       <div class="list-table-wrap">
         <table class="list-table">
           <thead>
-            <tr>
+            <tr class="list-row" data-id="${task.id}" data-priority="${task.priority}" data-status="${task.status}" data-due="${task.dueDate || ''}">
               <th class="list-th-title" data-sort="title">Task <i class="ri-arrow-up-down-line"></i></th>
               <th class="list-th-category" data-sort="category">Category</th>
               <th class="list-th-priority" data-sort="priority">Priority</th>
