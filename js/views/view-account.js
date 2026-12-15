@@ -37,7 +37,9 @@ Object.assign(Dashboard, {
   _accountStats() {
     const tasks = TaskStore.all(this.mode) || [];
     const today = DateUtils.todayISO();
-    const count = s => tasks.filter(t => t.status === s).length;
+    const isBlocked = t => t.status !== 'done' && TaskStore.isBlocked(this.mode, t);
+    const count = s => tasks.filter(t => t.status === s && !isBlocked(t)).length;
+    const blocked = tasks.filter(isBlocked).length;
     const overdue = tasks.filter(t => t.dueDate && t.dueDate < today && t.status !== 'done').length;
     const total = tasks.length;
     const done = count('done');
