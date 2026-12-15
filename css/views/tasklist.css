@@ -133,7 +133,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .05em;
-  color: var(--text-secondary);
+  color: var(--bg);
   white-space: nowrap;
   border-right: 1px solid var(--border);
   cursor: pointer;
