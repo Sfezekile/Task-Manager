@@ -32,7 +32,8 @@ const TaskStore = {
   },
 
   _save() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(this._data));
+     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this._data)); return true; }
+     catch (e) { Toast.show('Could not save: browser storage is full or blocked.', 'error'); return false; }
   },
 
    _clean(list) {
