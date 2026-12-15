@@ -132,6 +132,12 @@ Object.assign(Dashboard, {
                `<button type="button" class="btn-danger btn-reset" id="settingsResetBtn"><i class="ri-loop-right-line"></i> Reset</button>`)}
             </div>
           </div>
+          <div class="account-delete">
+            <div class="account-data-actions">
+              ${this._settingsRow('Delete all data', 'Permanently delete every task in all modes, plus saved backups. This cannot be undone.',
+               `<button type="button" class="btn-danger btn-reset" id="settingsDeleteBtn"><i class="ri-delete-bin-line"></i> Delete</button>`)}
+            </div>
+          </div>
         </section>
         
           
@@ -160,6 +166,7 @@ Object.assign(Dashboard, {
           b.classList.toggle('active', on);
           b.setAttribute('aria-checked', on);
         });
+        wrap.querySelector('#settingsDeleteBtn')?.addEventListener('click', () => this._openDeleteConfirm());
       });
     });
 
@@ -179,6 +186,63 @@ Object.assign(Dashboard, {
   },
 
 });
+
+  /* ---------- delete all data (type-to-confirm) ---------- */
+  _openDeleteConfirm() {
+    const total = MODES.reduce((n, m) => n + TaskStore.all(m).length, 0);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'confirm-overlay';
+    overlay.innerHTML = `
+      <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmDesc">
+        <h3 class="confirm-title" id="confirmTitle"><i class="ri-error-warning-line"></i> Delete all data?</h3>
+        <p class="confirm-text" id="confirmDesc">
+          This will permanently delete <strong>${total} task${total === 1 ? '' : 's'}</strong>
+          across Student, Personal and Work modes, and remove all saved backups.
+          <strong>This cannot be undone.</strong> Consider using Backup first.
+        </p>
+        <label class="confirm-label" for="confirmInput">Type <strong>delete</strong> to confirm</label>
+        <input type="text" id="confirmInput" class="confirm-input" autocomplete="off" spellcheck="false" placeholder="delete" />
+        <div class="confirm-actions">
+          <button type="button" class="btn-secondary btn-sm" id="confirmCancel">Cancel</button>
+          <button type="button" class="btn-danger btn-sm" id="confirmDelete" disabled>Delete everything</button>
+        </div>
+      </div>`;
+    document.body.appendChild(overlay);
+
+    const input = overlay.querySelector('#confirmInput');
+    const delBtn = overlay.querySelector('#confirmDelete');
+    const matches = () => input.value.trim().toLowerCase() === 'delete';
+
+    const close = () => {
+      document.removeEventListener('keydown', onKey, true);
+      overlay.remove();
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); close(); }
+    };
+    document.addEventListener('keydown', onKey, true);
+
+    const doDelete = () => {
+      if (!matches()) return;
+      TaskStore._data = { student: [], personal: [], work: [] };
+      TaskStore._save();
+      try { localStorage.removeItem(BACKUP_KEY); } catch (e) { /* storage blocked */ }
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* storage blocked */ }
+      close();
+      Toast.show('All data deleted.', 'error');
+      App.refresh();
+      AlertSystem.checkAll();
+    };
+
+    input.addEventListener('input', () => { delBtn.disabled = !matches(); });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') doDelete(); });
+    delBtn.addEventListener('click', doDelete);
+    overlay.querySelector('#confirmCancel').addEventListener('click', close);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+
+    input.focus();
+  },
 
 // Apply saved theme/density as soon as this script loads (avoids a flash)
 Dashboard._applySettings();
