@@ -31,9 +31,9 @@ Object.assign(Dashboard, {
           <thead>
             <tr class="list-row" data-id="${task.id}" data-priority="${task.priority}" data-status="${task.status}" data-due="${task.dueDate || ''}">
               <th class="list-th-title" data-sort="title">Task <i class="ri-arrow-up-down-line"></i></th>
-              <th class="list-th-category" data-sort="category">Category</th>
-              <th class="list-th-priority" data-sort="priority">Priority</th>
-              <th class="list-th-status" data-sort="status">Status</th>
+              <th class="list-th-category" data-sort="category">Category <i class="ri-arrow-up-down-line"></i></th>
+              <th class="list-th-priority" data-sort="priority">Priority <i class="ri-arrow-up-down-line"></i></th>
+              <th class="list-th-status" data-sort="status">Status <i class="ri-arrow-up-down-line"></i></th>
               <th class="list-th-due" data-sort="due">Due Date <i class="ri-arrow-up-down-line"></i></th>
               <th class="list-th-depends">Depends On</th>
               <th class="list-th-actions">Actions</th>
@@ -224,41 +224,20 @@ Object.assign(Dashboard, {
         const tbody = document.getElementById('listTableBody');
         const rows = Array.from(tbody.querySelectorAll('.list-row'));
 
-        rows.sort((a, b) => {
-          let aVal, bVal;
-          switch (field) {
-            case 'title':
-              aVal = a.querySelector('.list-title-text').textContent.toLowerCase();
-              bVal = b.querySelector('.list-title-text').textContent.toLowerCase();
-              break;
-            case 'category':
-              aVal = a.querySelector('.category-tag')?.textContent || '';
-              bVal = b.querySelector('.category-tag')?.textContent || '';
-              break;
-            case 'priority':
-              const pMap = { high: 3, medium: 2, low: 1 };
-              aVal = pMap[a.dataset.priority] || 0;
-              bVal = pMap[b.dataset.priority] || 0;
-              break;
-            case 'status':
-              const sMap = { todo: 0, inprogress: 1, done: 2 };
-              aVal = sMap[a.querySelector('.list-status-label')?.textContent?.toLowerCase()] || 0;
-              bVal = sMap[b.querySelector('.list-status-label')?.textContent?.toLowerCase()] || 0;
-              break;
-            case 'due':
-              const aDate = a.querySelector('.list-cell-due')?.textContent?.trim() || '9999-99-99';
-              const bDate = b.querySelector('.list-cell-due')?.textContent?.trim() || '9999-99-99';
-              aVal = aDate;
-              bVal = bDate;
-              break;
-            default:
-              aVal = '';
-              bVal = '';
-          }
-          if (aVal < bVal) return sortAsc ? -1 : 1;
-          if (aVal > bVal) return sortAsc ? 1 : -1;
-          return 0;
-        });
+        const val = (row) => {
+           switch (field) {
+             case 'title':    return row.querySelector('.list-title-text').textContent.trim().toLowerCase();
+             case 'category': return row.querySelector('.category-tag')?.textContent.trim().toLowerCase() || '';
+             case 'priority': return { high: 3, medium: 2, low: 1 }[row.dataset.priority] || 0;
+             case 'status':   return { todo: 0, inprogress: 1, done: 2 }[row.dataset.status] ?? 0;
+             case 'due':      return row.dataset.due || '9999-99-99';
+             default:         return '';
+           }
+         };
+         rows.sort((a, b) => {
+           const x = val(a), y = val(b);
+           return x < y ? (sortAsc ? -1 : 1) : x > y ? (sortAsc ? 1 : -1) : 0;
+         });
 
         rows.forEach(row => tbody.appendChild(row));
       });
