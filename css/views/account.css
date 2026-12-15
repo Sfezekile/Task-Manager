@@ -333,7 +333,7 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-.account-backup, .account-restore, .account-reset {
+.account-backup, .account-restore, .account-reset, .account-delete {
   position: relative;
   display: flex;
   justify-content: space-between;
@@ -350,8 +350,21 @@
   border-top: none;
 }
 .account-reset {
-  border-radius: 0 0 9px 9px;
+  border-radius: 0;
   border-top: none;
+}
+.account-delete {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 15vh;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 9px 9px;
+  box-shadow: var(--shadow-sm);
+  padding: 10px 20px;
 }
 .account-title {
   color: var(--text-secondary);
