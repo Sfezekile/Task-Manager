@@ -27,11 +27,17 @@ const FormHandler = {
 
   _populateDependsOnOptions(excludeId, selected) {
     const sel = document.getElementById('dependsOn');
-    const options = TaskStore.all(Dashboard.mode).filter(t => t.id !== excludeId);
-    sel.innerHTML = '<option value="">None</option>' +
-      options.map(t =>
-        `<option value="${t.id}" ${t.id === selected ? 'selected' : ''}>${escapeHTML(t.title)} (${STATUS_META[t.status].label})</option>`
-      ).join('');
+    const dependsOnMe = (t) => {
+       const seen = new Set();
+       let cur = t;
+       while (cur && cur.dependsOn && !seen.has(cur.id)) {
+          if (cur.dependsOn === excludeId) return true;
+          seen.add(cur.id);
+          cur = TaskStore.getById(Dashboard.mode, cur.dependsOn);
+       }
+       return false;
+     };
+     const options = TaskStore.all(Dashboard.mode).filter(t => t.id !== excludeId && !dependsOnMe(t));
   },
 
   _renderDependencyDisplay() {
