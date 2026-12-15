@@ -25,19 +25,14 @@ const BackupManager = {
     return new Blob([json], { type: 'application/json' });
   },
   importData(file) {
-    const parsed = JSON.parse(e.target.result);
-    if (!parsed || !MODES.some(m => Array.isArray(parsed[m]))) throw new Error('bad shape');
-    try { this.createBackup(); } catch (_) {}            // safety copy of what's about to be replaced
-    MODES.forEach(m => { TaskStore._data[m] = TaskStore._clean(parsed[m]); });
-     
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
-          MODES.forEach(m => {
-            TaskStore._data[m] = Array.isArray(parsed[m]) ? parsed[m] : [];
-          });
+          if (!parsed || !MODES.some(m => Array.isArray(parsed[m]))) throw new Error('bad shape');
+          try { this.createBackup(); } catch (_) {}   // safety copy of what's about to be replaced
+          MODES.forEach(m => { TaskStore._data[m] = TaskStore._clean(parsed[m]); });
           TaskStore._save();
           resolve(TaskStore._data);
         } catch (err) {
