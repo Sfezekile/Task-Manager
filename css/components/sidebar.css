@@ -101,7 +101,7 @@ body.nav-collapsed .main-view-area {
 }
 
 .side-topbar-header .logo-mark {
-  font-size: 16px;
+  width: 20dvh;
   font-weight: 700;
   letter-spacing: .06em;
   color: var(--accent);
