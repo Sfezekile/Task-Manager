@@ -9,7 +9,7 @@
 .list-view-wrap {
   display: flex;
   flex-direction: column;
-  height: clamp(420px, 70vh, 800px);   /* fixed height: never grows or shrinks with the task count */
+  height: clamp(420px, 90vh, 800px);   /* fixed height: never grows or shrinks with the task count */
   background: var(--bg-2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
