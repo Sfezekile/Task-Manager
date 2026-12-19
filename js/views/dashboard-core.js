@@ -23,13 +23,6 @@ const Dashboard = {
     const saved = localStorage.getItem(LASTMODE_KEY);
     if (MODES.includes(saved)) this.mode = saved;
 
-    document.querySelectorAll('.mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        this.setMode(btn.dataset.mode);
-        App.refresh();
-      });
-    });
-
     document.querySelectorAll('#statusTabs .tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#statusTabs .tab-btn').forEach(b => b.classList.remove('active'));
@@ -55,21 +48,17 @@ const Dashboard = {
   },
 
   setView(view) {
-    this.view = view;
-    // const filterWrap = document.getElementById('topbarFilterWrap');
-    const todayBtn = document.getElementById('todayBtn');
-    const isMonthBased = view === 'calendar';
-    if (isMonthBased) {
-      // filterWrap.style.display = 'none';
-      todayBtn.textContent = 'This Month';
-      todayBtn.title = 'Jump to current month';
-      todayBtn.classList.remove('active-filter');
-    } else {
-      // filterWrap.style.display = '';
-      todayBtn.textContent = 'Due Today';
-      todayBtn.title = 'Show tasks due today';
-      todayBtn.classList.toggle('active-filter', this.dueTodayOnly);
-    }
+     this.view = view;
+     const todayBtn = document.getElementById('todayBtn');
+     if (view === 'calendar') {
+       todayBtn.textContent = 'This Month';
+       todayBtn.title = 'Jump to current month';
+       todayBtn.classList.remove('active-filter');
+     } else {
+       todayBtn.textContent = 'Due Today';
+       todayBtn.title = 'Show tasks due today';
+       todayBtn.classList.toggle('active-filter', this.dueTodayOnly);
+     }
   },
 
   calPrev() {
@@ -91,12 +80,6 @@ const Dashboard = {
       return `${MONTHS_FULL[this.calMonth]} ${this.calYear}`;
     }
     return MODE_META[this.mode].label;
-  },
-
-  _renderModeSwitcher() {
-    document.querySelectorAll('.mode-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.mode === this.mode);
-    });
   },
 
   _renderWelcome() {
@@ -181,51 +164,6 @@ const Dashboard = {
     });
   },
 
-  _renderQuickAdd() {
-    const quickAddBtns = document.querySelectorAll('.quick-add-btn');
-    quickAddBtns.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const type = btn.dataset.type;
-
-        switch (type) {
-          case 'task':
-            FormHandler.open();
-            break;
-          case 'project':
-            // Pre-fill with project category
-            FormHandler.open();
-            // Set category to project if available in current mode
-            const categorySelect = document.getElementById('category');
-            const projectOption = Array.from(categorySelect.options).find(
-              opt => opt.value === 'project'
-            );
-            if (projectOption) {
-              categorySelect.value = 'project';
-              categorySelect.dispatchEvent(new Event('change'));
-            }
-            break;
-          case 'bug':
-            // Pre-fill as a high-priority task with "bug" in title
-            FormHandler.open();
-            const titleField = document.getElementById('title');
-            if (titleField) {
-              titleField.value = '🐛 Bug: ';
-              titleField.focus();
-              titleField.setSelectionRange(7, 7);
-            }
-            // Set high priority
-            const prioritySelect = document.getElementById('priority');
-            if (prioritySelect) {
-              prioritySelect.value = 'high';
-              prioritySelect.dispatchEvent(new Event('change'));
-            }
-            break;
-        }
-      });
-    });
-  },
-
   // _renderBoard (view-board.js), _renderCalendar (view-calendar.js), _renderSettings (view-settings.js),
   // are attached to this object via Object.assign in their own files.
     render() {
@@ -233,7 +171,7 @@ const Dashboard = {
     this._renderModeSwitcher();
 
     const isBoard = this.view === 'board';
-    const hasPanel = !['settings'].includes(this.view);
+    const hasPanel = this.view !== 'settings';  
 
     document.getElementById('statsRow').style.display = isBoard ? '' : 'none';
     document.getElementById('mainWelcome').style.display = isBoard ? '' : 'none';
