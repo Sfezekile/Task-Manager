@@ -108,7 +108,7 @@ const Dashboard = {
     wrap.innerHTML = `
       <section class="welcome-section">
         <div class="welcome-name" id="welcomeNameLabel">Hello <span>${escapeHTML(acc.name || 'User')}</span>!</div>
-        <div class="welcome-sub">what are we doing today!</div>
+        <div class="welcome-sub">What are we doing today!</div>
       </section>
     `;
   },
