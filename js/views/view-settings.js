@@ -70,8 +70,13 @@ Object.assign(Dashboard, {
     const categories = knownCategories(this.mode)
    .map(v => [categoryLabel(this.mode, v), categoryColor(v)]);
 
-    wrap.innerHTML = `
+   wrap.innerHTML = `
       <div class="settings-view">
+
+        <h3 class="account-card-title account-data-title"><i class="ri-user-line"></i> Account</h3>
+        ${this._accountHTML()}
+
+        <h3 class="account-card-title account-data-title"><i class="ri-settings-5-line"></i> Settings</h3>
 
         <section class="settings-card">
           <h3 class="settings-card-title"><i class="ri-palette-line"></i> Appearance</h3>
@@ -150,7 +155,9 @@ Object.assign(Dashboard, {
       </div>
     `;
 
+    this._bindAccount(wrap);
     this._bindSettings(wrap);
+  },
   },
 
   /* ---------- events ---------- */
