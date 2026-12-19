@@ -68,16 +68,13 @@ Object.assign(Dashboard, {
     return `conic-gradient(${stops.join(', ')})`;
   },
 
-  /* ---------- render ---------- */
-  _renderAccount() {
-    const wrap = document.getElementById('mainViewWrap');
-    if (!wrap) return;
-
+    /* ---------- render (returns markup; Settings places it) ---------- */
+  _accountHTML() {
     const acc = this.getAccount();
     const st = this._accountStats();
     const since = new Date(acc.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
 
-    wrap.innerHTML = `
+    return `
       <div class="account-view">
         <section class="account-layout">
           <div class="account-l-layout">
@@ -152,8 +149,6 @@ Object.assign(Dashboard, {
         </section>
       </div>
     `;
-
-    this._bindAccount(wrap);
   },
 
   /* ---------- events ---------- */
@@ -166,7 +161,7 @@ Object.assign(Dashboard, {
         const mode = btn.dataset.mode;
         if (mode === this.mode) return;
         this.setMode(mode);      // updates this.mode, resets the status filter, saves LASTMODE_KEY
-        this._renderAccount();   // re-reads TaskStore.all(this.mode), so every stat updates
+        this._renderSettings();   // re-reads TaskStore.all(this.mode), so every stat updates
       });
     });
 
@@ -189,7 +184,7 @@ Object.assign(Dashboard, {
       err.textContent = '';
 
       this._saveAccount({ name, email, role });
-      this._renderAccount();
+      this._renderSettings();
       const saved = document.getElementById('accSaved');
       if (saved) {
         saved.textContent = 'Saved ✓';
@@ -201,8 +196,6 @@ Object.assign(Dashboard, {
     const proxy = (id, targetId) => {
       wrap.querySelector(id)?.addEventListener('click', () => document.getElementById(targetId)?.click());
     };
-    proxy('#accBackupBtn', 'backupBtn');
-    proxy('#accRestoreBtn', 'restoreBtn');
   },
 
 });
