@@ -4,13 +4,8 @@
    CONSTANTS
    ============================================================ */
 
-/* ============================================================
-   1. CONSTANTS
-   ============================================================ */
-
 const STORAGE_KEY = 'momentum_tasks_v1';
 const BACKUP_KEY = 'momentum_backups_v1';
-const SESSION_KEY = 'momentum_session_data';
 const LASTMODE_KEY = 'momentum_last_mode';
 
 const MODES = ['student', 'personal', 'work'];
@@ -69,11 +64,6 @@ const PRIORITY_META = {
   high: { label: 'High', cls: 'priority-high' },
   medium: { label: 'Medium', cls: 'priority-medium' },
   low: { label: 'Low', cls: 'priority-low' },
-};
-
-const SafeStorage = {
-  get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
-  set(key, value) { try { localStorage.setItem(key, value); return true; } catch (e) { return false; } },
 };
 
 const MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June',
