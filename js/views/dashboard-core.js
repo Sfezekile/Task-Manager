@@ -168,7 +168,6 @@ const Dashboard = {
   // are attached to this object via Object.assign in their own files.
     render() {
     document.getElementById('currentDateLabel').textContent = this.periodLabel();
-    this._renderModeSwitcher();
 
     const isBoard = this.view === 'board';
     const hasPanel = this.view !== 'settings';  
