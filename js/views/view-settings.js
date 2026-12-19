@@ -65,8 +65,8 @@ Object.assign(Dashboard, {
     if (!wrap) return;
 
     const s = this.getSettings();
-    const tasks = TaskStore.all(this.mode) || [];
-    const done = tasks.filter(t => t.status === 'done').length;
+    // const tasks = TaskStore.all(this.mode) || [];
+    // const done = tasks.filter(t => t.status === 'done').length;
     const categories = knownCategories(this.mode)
    .map(v => [categoryLabel(this.mode, v), categoryColor(v)]);
 
@@ -233,7 +233,7 @@ Object.assign(Dashboard, {
       TaskStore._data = { student: [], personal: [], work: [] };
       TaskStore._save();
       try { localStorage.removeItem(BACKUP_KEY); } catch (e) { /* storage blocked */ }
-      try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* storage blocked */ }
+      try { localStorage.removeItem(STORAGE_KEY + '_corrupt'); } catch (e) { /* storage blocked */ }
       close();
       Toast.show('All data deleted.', 'error');
       App.refresh();
