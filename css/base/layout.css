@@ -27,51 +27,6 @@
   color: var(--text-primary);
 }
 
-.btn-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all .15s;
-}
-
-.btn-icon:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-light);
-}
-
-.btn-icon:active {
-  transform: scale(.95);
-}
-
-.btn-today {
-  padding: 6px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-primary);
-  background: var(--surface);
-  transition: border-color .15s, color .15s;
-}
-
-.btn-today:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.btn-today.active-filter {
-  border-color: var(--accent);
-  background: var(--accent-light);
-  color: var(--accent);
-}
-
 /* ---------- APP BODY ---------- */
 .app-body {
   display: flex;
@@ -84,9 +39,6 @@
 .main-view-area {
   flex: 1;
   padding: 24px;
-  margin-left: 250px;
-  margin-right: 5vh;
   overflow: auto;
-  transition: margin-right .3s ease;
 }
 
