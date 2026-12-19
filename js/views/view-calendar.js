@@ -12,7 +12,7 @@ Object.assign(Dashboard, {
     const color = categoryColor(task.category);
     const blocked = TaskStore.isBlocked(this.mode, task);
     return `
-      <div class="leave-pill pill-single ${blocked : ''}"
+      <div class="leave-pill pill-single ${blocked}"
            style="background:${color}26;border:1px solid ${color};color:${color};"
            data-id="${task.id}" title="${escapeHTML(task.title)}">
         ${blocked ? '<i class="ri-lock-line"></i> ' : ''}${escapeHTML(task.title)}
