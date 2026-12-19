@@ -2,12 +2,6 @@
    MOMENTUM — TOKENS & RESET
    ============================================================ */
 
-/* ============================================================
-   NMC Leave Tracker – Stylesheet
-   Design: clean institutional, Inter typeface, color-coded leave
-   Enhanced for multinational organization management
-   ============================================================ */
-
 /* Replace the old Inter-only import with the combined import */
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jacquard+12&display=swap');
 
