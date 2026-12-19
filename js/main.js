@@ -28,6 +28,10 @@ const App = {
     );
     FormHandler.init(() => this.refresh());
 
+    // Mobile pill bar: call the handlers directly, so the sidebar doesn't pop open
+    document.getElementById('mobileAlertBtn').addEventListener('click', () => AlertSystem.toggle());
+    document.getElementById('mobileAddBtn').addEventListener('click', () => FormHandler.open());
+
     document.getElementById('prevBtn').addEventListener('click', () => {
       if (Dashboard.view === 'calendar') Dashboard.calPrev();
       else Dashboard.cycleMode(-1);
