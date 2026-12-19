@@ -52,10 +52,6 @@ body.nav-collapsed .main-view-area { margin-left: 80px; }
   .main-view-area > * { max-width: 1500px; margin-left: auto; margin-right: auto; }
 }
 
-/* ---------- Tablets and small laptops: panel becomes a bottom bar ---------- */
-@media (max-width: 1100px) {
-  
-}
 
 /* ---------- Phones and portrait tablets: sidebar overlays ---------- */
 @media (max-width: 900px) {
