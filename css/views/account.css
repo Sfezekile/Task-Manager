@@ -157,11 +157,6 @@
   color: #16A34A;
 }
 
-/* ---------- Layout: stack columns on narrow screens ---------- */
-@media (max-width: 900px) {
-  .account-layout { flex-direction: column; }
-}
-
 /* ---------- Stats ---------- */
 .account-stats {
   display: grid;
@@ -204,13 +199,6 @@
 .account-stat.is-warn .account-stat-num { color: #DC2626; }
 
 /* ---------- Donut breakdown ---------- */
-.account-view {
-  --c-todo: #94A3B8;
-  --c-inprogress: #3B82F6;
-  --c-blocked: #EF4444;
-  --c-done: #22C55E;
-}
-
 .seg-todo       { background: var(--c-todo); }
 .seg-inprogress { background: var(--c-inprogress); }
 .seg-blocked    { background: var(--c-blocked); }
@@ -291,9 +279,6 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px 16px;
-  }
-  .account-hero {
-    flex-direction: column;
   }
 }
 
@@ -418,13 +403,7 @@
     align-items: flex-start;
   }
 
-  .account-legend {
-    top: -20px;
-    left: 0px;
-  }
   .account-user-mode {
-    top: -37px;
-    right: 0px;
     flex-direction: row;
   }
 }
