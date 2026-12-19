@@ -52,7 +52,10 @@ Object.assign(Dashboard, {
     </div>
   `;
 
-      const rows = filteredTasks.map(task => {
+          const renderRows = (filteredTasks) => {
+      const tbody = document.getElementById('listTableBody');
+
+      tbody.innerHTML = filteredTasks.map(task => {
         const blocked = TaskStore.isBlocked(this.mode, task);
         const overdue = DateUtils.isOverdue(task.dueDate, task.status);
         const color = categoryColor(task.category);
@@ -118,37 +121,33 @@ Object.assign(Dashboard, {
       `;
       }).join('');
 
-      tbody.innerHTML = rows;
-
-      // --- Row click handlers ---
+      // Row click
       tbody.querySelectorAll('.list-row').forEach(row => {
         row.addEventListener('click', (e) => {
-          // Ignore if clicking action buttons
           if (e.target.closest('.list-action-btn')) return;
           if (e.target.closest('.list-dep-link')) return;
           this._onOpenTask(row.dataset.id);
         });
       });
 
-      // --- Action button handlers ---
+      // View button
       tbody.querySelectorAll('.list-action-view').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          const row = btn.closest('.list-row');
-          this._onOpenTask(row.dataset.id);
+          this._onOpenTask(btn.closest('.list-row').dataset.id);
         });
       });
 
+      // Edit button
       tbody.querySelectorAll('.list-action-edit').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          const row = btn.closest('.list-row');
           ModalHandler.close();
-          FormHandler.openEdit(row.dataset.id);
+          FormHandler.openEdit(btn.closest('.list-row').dataset.id);
         });
       });
 
-      // --- Dependency link handlers ---
+      // Dependency links
       tbody.querySelectorAll('.list-dep-link').forEach(link => {
         link.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -156,7 +155,7 @@ Object.assign(Dashboard, {
         });
       });
 
-      // Update counts
+      // Footer counts
       const total = tasks.length;
       const done = tasks.filter(t => t.status === 'done').length;
       const overdueCount = tasks.filter(t => DateUtils.isOverdue(t.dueDate, t.status) && t.status !== 'done').length;
