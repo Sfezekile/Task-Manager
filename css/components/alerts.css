@@ -119,17 +119,6 @@
   gap: 10px;
 }
 
-.alert-drawer .drawer-header h2 .alert-count {
-  font-size: 12px;
-  font-weight: 600;
-  color: #fff;
-  background: var(--danger);
-  padding: 1px 8px;
-  border-radius: 10px;
-  min-width: 20px;
-  text-align: center;
-}
-
 .alert-drawer .close-btn {
   width: 32px;
   height: 32px;
@@ -245,12 +234,6 @@
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   display: inline-block;
-}
-
-.alert-drawer-content .alert-timestamp {
-  font-size: 10px;
-  color: var(--text-muted);
-  margin-top: 4px;
 }
 
 .alert-drawer-content .alert-dismiss {
