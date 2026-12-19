@@ -52,27 +52,6 @@ Object.assign(Dashboard, {
     </div>
   `;
 
-    // --- Render table rows ---
-    const renderRows = (filteredTasks) => {
-      const tbody = document.getElementById('listTableBody');
-
-      if (filteredTasks.length === 0) {
-        tbody.innerHTML = `
-        <tr class="list-empty-row">
-          <td colspan="7">
-            <div class="list-empty-state">
-              <i class="ri-search-line"></i>
-              <p>No tasks match your filters</p>
-              <button class="filter-clear-btn" id="listClearFiltersEmpty">Clear filters</button>
-            </div>
-          </td>
-        </tr>
-      `;
-        const clearBtn = document.getElementById('listClearFiltersEmpty');
-        if (clearBtn) clearBtn.addEventListener('click', () => this._clearListFilters());
-        return;
-      }
-
       const rows = filteredTasks.map(task => {
         const blocked = TaskStore.isBlocked(this.mode, task);
         const overdue = DateUtils.isOverdue(task.dueDate, task.status);
@@ -243,10 +222,4 @@ Object.assign(Dashboard, {
       });
     });
   },
-
-  _clearListFilters() {
-    // Filter UI has been removed. This method is kept as a no-op to avoid
-    // accidental task deletion or state resets when older code paths still call it.
-  },
-
 });
