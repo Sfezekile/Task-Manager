@@ -111,7 +111,7 @@
 }
 .modal.maximized .modal-detail-header {
   position: fixed;
-  top: 7.2vh;
+  top: 70px;
   right: 0;
   display: flex;
   align-items: flex-start;
