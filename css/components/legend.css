@@ -40,49 +40,6 @@
   color: var(--text-secondary);
 }
 
-/* ---------- LEGEND FILTERS ---------- */
-.legend-filters {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-hover);
-}
-
-.filter-group {
-  margin-bottom: 8px;
-}
-
-.filter-group:last-child {
-  margin-bottom: 0;
-}
-
-.filter-select,
-.filter-search {
-  width: 100%;
-  padding: 6px 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: 12px;
-  color: var(--text-secondary);
-  background: var(--surface);
-  transition: border-color .15s;
-}
-
-.filter-select:focus,
-.filter-search:focus {
-  border-color: var(--border-focus);
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(59, 110, 224, .12);
-}
-
-.filter-select {
-  appearance: auto;
-  cursor: pointer;
-}
-
-.filter-search::placeholder {
-  color: var(--text-muted);
-}
-
 .legend-list {
   padding: 12px 16px;
   display: flex;
