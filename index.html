@@ -29,10 +29,32 @@
 
 <body>
 
-  <!-- Always-reachable nav toggle for small screens, so a collapsed sidebar can never trap the user -->
-  <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open navigation">
-    <i class="ri-menu-line"></i>
-  </button>
+    <!-- Phones and small screens: floating pill bar -->
+  <header class="mobile-bar" id="mobileBar">
+    <button class="mbar-btn" id="mobileNavToggle" aria-label="Open navigation">
+      <i class="ri-menu-line"></i>
+    </button>
+
+    <div class="mbar-brand">
+      <svg viewBox="0 0 96 96" width="28" height="28" role="img" aria-label="Stride">
+        <rect width="96" height="96" rx="22" fill="#2C2C2C"></rect>
+        <rect x="20" y="52" width="16" height="24" rx="4" fill="#96B9E1"></rect>
+        <rect x="40" y="38" width="16" height="38" rx="4" fill="#96B9E1"></rect>
+        <rect x="60" y="22" width="16" height="54" rx="4" fill="#E0CB96"></rect>
+      </svg>
+      <span>Stride</span>
+    </div>
+
+    <div class="mbar-actions">
+      <button class="mbar-btn mbar-bell" id="mobileAlertBtn" aria-label="Alerts">
+        <i class="ri-notification-3-line"></i>
+        <span class="mbar-dot" id="mobileAlertDot"></span>
+      </button>
+      <button class="mbar-btn mbar-add" id="mobileAddBtn" aria-label="Add task">
+        <i class="ri-add-line"></i>
+      </button>
+    </div>
+  </header>
 
   <!-- ===== MAIN LAYOUT ===== -->
   <div class="app-body">
