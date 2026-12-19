@@ -1,13 +1,7 @@
 /* ============================================================
-   COMPONENT — SIDE NAVIGATION (topbar, filters, actions, quick add)
+   COMPONENT — SIDE NAVIGATION
    ============================================================ */
 
-/* ============================================================
-   DASHBOARD ADDITIONS — Momentum Task Manager
-   Extends the tokens/components above; no new palette introduced.
-   ============================================================ */
-
-/* ---------- LEFT NAVIGATION ---------- */
 /* ---------- LEFT NAVIGATION (with integrated topbar) ---------- */
 :root {
   --sidenav-w: 250px;
@@ -103,7 +97,7 @@
   top: 0;
   bottom: 0;
   margin: 10px;
-  height: clamp(100vh - 50vh);
+  /*height: clamp(100vh - 50vh);*/
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -299,10 +293,6 @@ body.nav-collapsed .main-view-area {
   display: none;
 }
 
-.side-nav.collapsed .side-actions .btn-today .btn-today-label {
-  display: none;
-}
-
 .side-nav.collapsed .side-actions .btn-today {
   padding: 4px;
   min-width: 40px;
@@ -316,7 +306,6 @@ body.nav-collapsed .main-view-area {
 }
 
 /* Navigation items spacing */
-
 .side-nav-item {
   display: flex;
   align-items: center;
@@ -559,26 +548,6 @@ body.nav-collapsed .main-view-area {
 }
 
 /* --- Responsive --- */
-@media (max-width: 900px) {
-  .side-nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;
-    box-shadow: var(--shadow-lg);
-  }
-
-  .side-nav:not(.collapsed) {
-    width: 280px;
-  }
-
-  .side-nav.collapsed {
-    width: 0;
-    border-right: none;
-    box-shadow: none;
-  }
-}
-
 @media (max-width: 640px) {
   .side-nav:not(.collapsed) {
     width: 100vw;
@@ -620,111 +589,5 @@ body.nav-collapsed .main-view-area {
   .side-actions .fab {
     font-size: 10px;
     padding: 3px 6px;
-  }
-}
-
-
-/* ---------- QUICK ADD BLOCK ---------- */
-.quick-add-block {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--nav-border);
-  background: var(--nav-bg-2);
-  flex-shrink: 0;
-}
-
-.quick-add-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.quick-add-label {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  color: var(--text-muted);
-}
-
-.quick-add-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-
-.quick-add-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 8px 4px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--nav-border);
-  background: var(--nav-bg);
-  color: var(--text-primary);
-  font-size: 10px;
-  font-weight: 600;
-  transition: all .15s;
-  cursor: pointer;
-  min-height: 52px;
-}
-
-.quick-add-btn i {
-  font-size: 18px;
-  transition: transform .15s;
-}
-
-.quick-add-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-light);
-  transform: translateY(-1px);
-}
-
-.quick-add-btn:hover i {
-  transform: scale(1.1);
-}
-
-.quick-add-btn:active {
-  transform: scale(.95);
-}
-
-.quick-add-btn[data-type="task"] i {
-  color: var(--accent);
-}
-
-.quick-add-btn[data-type="project"] i {
-  color: var(--success);
-}
-
-.quick-add-btn[data-type="bug"] i {
-  color: var(--danger);
-}
-
-/* Collapsed state */
-.side-nav.collapsed .quick-add-block {
-  display: none;
-}
-
-/* Responsive */
-@media (max-width: 640px) {
-  .quick-add-block {
-    padding: 8px 10px;
-  }
-
-  .quick-add-grid {
-    gap: 4px;
-  }
-
-  .quick-add-btn {
-    padding: 6px 2px;
-    min-height: 44px;
-    font-size: 9px;
-  }
-
-  .quick-add-btn i {
-    font-size: 16px;
   }
 }
