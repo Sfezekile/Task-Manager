@@ -61,6 +61,8 @@ const AlertSystem = {
       badge.classList.remove('active');
       btn.classList.remove('has-alerts');
     }
+    const dot = document.getElementById('mobileAlertDot');
+    if (dot) dot.classList.toggle('active', alerts.length > 0);
     if (document.getElementById('alertDrawer').classList.contains('open')) {
       this._render();
     }
