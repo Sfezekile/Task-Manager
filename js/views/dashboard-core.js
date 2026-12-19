@@ -249,7 +249,7 @@ const Dashboard = {
       this._renderCalendar();
     } else if (this.view === 'list') {
       this._renderListView();
-    } else (this.view === 'settings') {
+    } else if (this.view === 'settings') {
       this._renderSettings();
     }
 
