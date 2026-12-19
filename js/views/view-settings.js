@@ -158,7 +158,6 @@ Object.assign(Dashboard, {
     this._bindAccount(wrap);
     this._bindSettings(wrap);
   },
-  },
 
   /* ---------- events ---------- */
   _bindSettings(wrap) {
