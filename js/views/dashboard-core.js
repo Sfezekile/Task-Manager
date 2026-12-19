@@ -233,7 +233,7 @@ const Dashboard = {
     this._renderModeSwitcher();
 
     const isBoard = this.view === 'board';
-    const hasPanel = !['settings', 'account'].includes(this.view);
+    const hasPanel = !['settings'].includes(this.view);
 
     document.getElementById('statsRow').style.display = isBoard ? '' : 'none';
     document.getElementById('mainWelcome').style.display = isBoard ? '' : 'none';
@@ -251,8 +251,6 @@ const Dashboard = {
       this._renderListView();
     } else if (this.view === 'settings') {
       this._renderSettings();
-    } else if (this.view === 'account') {
-      this._renderAccount();
     }
 
     this._renderUpcoming();
