@@ -178,7 +178,7 @@ body.nav-collapsed .main-view-area {
 
 .side-nav-toggle:hover {
   background: var(--nav-bg-2);
-  color: var(--border);
+  color: var(--bg);
   border: 1px solid var(--border);
 }
 
