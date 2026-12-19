@@ -5,8 +5,6 @@
    ============================================================ */
 
 const FormHandler = {
-  _isOpen: false,
-
   init(onSaved) {
     this._onSaved = onSaved;
     document.getElementById('fabBtn').addEventListener('click', () => this.open());
@@ -102,14 +100,12 @@ const FormHandler = {
   },
 
   _show() {
-    this._isOpen = true;
     document.getElementById('formDrawer').classList.add('open');
     document.getElementById('drawerOverlay').classList.add('visible');
     setTimeout(() => document.getElementById('title').focus(), 250);
   },
 
   close() {
-    this._isOpen = false;
     document.getElementById('formDrawer').classList.remove('open');
     document.getElementById('drawerOverlay').classList.remove('visible');
   },
