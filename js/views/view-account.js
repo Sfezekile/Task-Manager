@@ -184,18 +184,14 @@ Object.assign(Dashboard, {
       err.textContent = '';
 
       this._saveAccount({ name, email, role });
-      this._renderSettings();
+      // this._renderSettings();
+      App.refresh();
       const saved = document.getElementById('accSaved');
       if (saved) {
         saved.textContent = 'Saved ✓';
         setTimeout(() => { saved.textContent = ''; }, 2000);
       }
     });
-
-    // Reuse existing backup/restore buttons so backup.js stays the single source of truth
-    const proxy = (id, targetId) => {
-      wrap.querySelector(id)?.addEventListener('click', () => document.getElementById(targetId)?.click());
-    };
   },
 
 });
