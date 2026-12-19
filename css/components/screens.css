@@ -63,7 +63,7 @@ body.nav-collapsed .main-view-area { margin-left: 80px; }
   body.nav-collapsed .main-view-area { margin-left: 0; padding: 88px 12px 24px; }
   .main-view-area.has-panel,
   body.nav-collapsed .main-view-area.has-panel { padding-bottom: 190px; }
-
+  .stats-row { display: none; }
   .legend-panel,
   body.nav-collapsed .legend-panel { left: 0; }
   .main-view-area.has-panel,
