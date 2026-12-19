@@ -44,15 +44,6 @@ const ModalHandler = {
       </div>
     `;
 
-    // if (task.notes) {
-    //   html += `
-    //     <div class="modal-field full">
-    //       <div class="modal-field-label">Notes</div>
-    //       <div class="modal-field-value">${escapeHTML(task.notes)}</div>
-    //     </div>
-    //   `;
-    // }
-
     document.getElementById('modalGrid').innerHTML = html;
     document.getElementById('modalNotes').textContent = task.notes;
 
